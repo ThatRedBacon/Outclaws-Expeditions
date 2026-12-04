@@ -1,21 +1,28 @@
 #include <iostream>
 #include <chrono>
+#include "classExpeditionTimer.h"
+using namespace std;
 
 int main() {
-    auto startTime = std::chrono::steady_clock::now();
-    auto currentTime = std::chrono::steady_clock::now();
-    auto elapsedTime = std::chrono::duration<double>(currentTime - startTime);
-
-    auto targetTime = std::chrono::duration<double>(5.0);
-
-    while (elapsedTime < targetTime) {
-        currentTime = std::chrono::steady_clock::now();
-        elapsedTime = std::chrono::duration<double>(currentTime - startTime);
-    }
     
-    std::cout << "5 seconds passed";
+    ExpeditionTimer timer("Test Timer");
+    std::cout << "Starting timer." << std::endl;
+    timer.setStartTime();
+    std::cout << "Start time: " << timer.getStartTime() << std::endl;
 
-    std::cout << targetTime << " " << elapsedTime;    
+    std::cout << "Setting target time." << std::endl;
+    auto target = 1;
+    std::cout << "Target time: " << target << std::endl;
+    
+    std::cout << "Beginning main timer loop..." << std::endl;
+    auto counter = 0;
+    while (timer.getElapsedTime() < target) {
+        timer.timerSleep(500);
+        timer.setElapsedTime();
+        counter++;
+    }
+    std::cout << "Timer loop complete." << std::endl;
+    std::cout << "Times iteration checked: " << counter << std::endl;
 
     return 0;
 }
