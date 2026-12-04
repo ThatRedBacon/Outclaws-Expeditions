@@ -19,7 +19,7 @@ int main() {
     while (timer.getElapsedTime() < target) {
         timer.timerSleep(500);
         timer.setElapsedTime();
-        counter += 1;
+        counter++;
     }
     std::cout << "Timer loop complete." << std::endl;
     std::cout << "Times iteration checked: " << counter << std::endl;
