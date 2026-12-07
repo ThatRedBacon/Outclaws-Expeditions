@@ -10,7 +10,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # add more classes to this as more get developed
 # do NOT include main.cpp in library
 add_library(expedition_core
-    source/classExpeditionTimer.cpp)
+    source/classExpeditionTimer.cpp
+    source/classInventoryItem.cpp
+    source/establishItems.cpp)
 
 # indicates library's headers are in /source; PUBLIC indicates targets linked against expedition_core inherit /source
 target_include_directories(expedition_core PUBLIC
